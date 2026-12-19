@@ -1,11 +1,20 @@
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useNavigate } from 'react-router'
+import { useAuth } from '../hooks/useAuth'
 
 function Navbar() {
+    const { isAuthenticated, loading, logout } = useAuth()
+    const navigate = useNavigate()
+
     const navStyle = ({ isActive }) =>
         `text-sm font-medium transition-colors ${isActive
             ? 'text-teal-600'
             : 'text-slate-600 hover:text-teal-600'
         }`
+
+    function handleLogout() {
+        logout()
+        navigate('/login', { replace: true })
+    }
 
     return (
         <nav className="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
@@ -14,7 +23,6 @@ function Navbar() {
 
                 <div className="flex items-center justify-between h-16">
 
-                    {/* Brand */}
                     <Link to="/" className="flex items-center gap-2">
 
                         <div className="bg-teal-600 text-white p-2 rounded-lg">
@@ -32,36 +40,57 @@ function Navbar() {
                             </svg>
                         </div>
 
-                        <span className="text-lg sm:text-xl font-bold text-slate-900">
+                        <span className="text-xl font-bold text-teal-600">
                             Sweety
                         </span>
 
                     </Link>
 
-                    {/* Navigation Links */}
                     <div className="flex items-center gap-3 sm:gap-6">
 
                         <NavLink to="/" end className={navStyle}>
                             Home
                         </NavLink>
 
-                        <NavLink to="/login" className={navStyle}>
-                            Login
-                        </NavLink>
+                        {!loading && (
+                            isAuthenticated ? (
+                                <>
+                                    <NavLink
+                                        to="/dashboard"
+                                        className={navStyle}
+                                    >
+                                        Dashboard
+                                    </NavLink>
 
-                        <Link
-                            to="/signup"
-                            className="bg-teal-600 hover:bg-teal-700 text-white px-4 sm:px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
-                        >
-                            Sign Up
-                        </Link>
+                                    <button
+                                        onClick={handleLogout}
+                                        className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer"
+                                    >
+                                        Logout
+                                    </button>
+                                </>
+                            ) : (
+                                <>
+                                    <NavLink
+                                        to="/login"
+                                        className={navStyle}
+                                    >
+                                        Login
+                                    </NavLink>
+
+                                    <Link
+                                        to="/signup"
+                                        className="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg text-sm font-semibold"
+                                    >
+                                        Sign Up
+                                    </Link>
+                                </>
+                            )
+                        )}
 
                     </div>
-
                 </div>
-
             </div>
-
         </nav>
     )
 }
