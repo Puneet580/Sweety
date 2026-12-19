@@ -1,20 +1,53 @@
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
+import { useState } from 'react'
+import { signupUser } from '../services/auth.service'
 
 function Signup() {
-  function handleSubmit(event) {
+
+  const navigate = useNavigate()
+
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  async function handleSubmit(event) {
     event.preventDefault()
+
+    setError('')
 
     const formData = new FormData(event.currentTarget)
 
+    const name = formData.get('name')
+    const email = formData.get('email')
     const password = formData.get('password')
     const confirmPassword = formData.get('confirmPassword')
 
     if (password !== confirmPassword) {
-      alert('Passwords do not match')
+      setError('Passwords do not match.')
       return
     }
 
-    alert('Signup backend not connected yet')
+    try {
+      setLoading(true)
+
+      await signupUser({
+        name,
+        email,
+        password
+      })
+
+      navigate('/login', {
+        replace: true,
+        state: {
+          message: 'Account created successfully. Please log in.'
+        }
+      })
+
+    } catch (error) {
+      setError(error.message)
+
+    } finally {
+      setLoading(false)
+    }
   }
 
   const inputStyle =
@@ -24,7 +57,7 @@ function Signup() {
     'block text-sm font-medium text-slate-700 mb-2'
 
   return (
-    <div className="min-h-screen bg-teal-50 flex items-center justify-center p-6">
+    <div className="min-h-[calc(100dvh-4rem)] bg-teal-50 flex items-center justify-center p-6">
 
       <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
 
@@ -50,6 +83,7 @@ function Signup() {
               autoComplete="name"
               placeholder="Enter your full name"
               className={inputStyle}
+              maxLength={100}
               required
             />
           </div>
@@ -66,6 +100,7 @@ function Signup() {
               autoComplete="username"
               placeholder="you@example.com"
               className={inputStyle}
+              maxLength={255}
               required
             />
           </div>
@@ -104,11 +139,21 @@ function Signup() {
             />
           </div>
 
+          {error && (
+            <div
+              role="alert"
+              className="bg-red-50 border border-red-200 text-red-600 text-sm rounded-lg p-3"
+            >
+              {error}
+            </div>
+          )}
+
           <button
             type="submit"
-            className="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 rounded-lg transition-colors cursor-pointer"
+            disabled={loading}
+            className="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Create Account
+            {loading ? 'Creating Account...' : 'Create Account'}
           </button>
 
         </form>
