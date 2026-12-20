@@ -92,11 +92,20 @@ const generateReport = async (req, res, type) => {
         if (type === 'daily') {
             const readingsResult = await pool.query(
                 `
-                SELECT id, slot, glucose_value AS value
-                FROM readings
-                WHERE user_id = $1
-                    AND reading_date = $2::date
-                `,
+    SELECT
+        id,
+        time_slot AS slot,
+        glucose_value AS value
+    FROM readings
+    WHERE user_id = $1
+        AND reading_date = $2::date
+    ORDER BY CASE time_slot
+        WHEN 'morning' THEN 1
+        WHEN 'after_breakfast' THEN 2
+        WHEN 'after_lunch' THEN 3
+        WHEN 'after_dinner' THEN 4
+    END
+    `,
                 [userId, date]
             )
 

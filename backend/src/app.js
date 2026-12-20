@@ -1,9 +1,10 @@
 import express from 'express'
 import cors from 'cors'
-import reportsRoutes from './routes/reports.routes.js'
+
 import pool from './config/db.js'
 import authRoutes from './routes/auth.routes.js'
 import readingsRoutes from './routes/readings.routes.js'
+import reportsRoutes from './routes/reports.routes.js'
 
 const app = express()
 
@@ -15,14 +16,11 @@ app.use(cors({
 }))
 
 app.use(express.json())
-app.use(express.json())
 
-app.use('/api/auth', authRoutes)
-app.use('/api/readings', readingsRoutes)
-app.use('/api/reports', reportsRoutes)
 // 2. API routes
 app.use('/api/auth', authRoutes)
 app.use('/api/readings', readingsRoutes)
+app.use('/api/reports', reportsRoutes)
 
 // 3. Root endpoint
 app.get('/', (req, res) => {
@@ -36,14 +34,14 @@ app.get('/api/health', async (req, res) => {
     try {
         await pool.query('SELECT 1')
 
-        res.status(200).json({
+        return res.status(200).json({
             status: 'success',
             server: 'running',
             database: 'connected'
         })
 
     } catch {
-        res.status(503).json({
+        return res.status(503).json({
             status: 'error',
             server: 'running',
             database: 'unavailable'

@@ -2,7 +2,7 @@ import { Routes, Route } from 'react-router'
 
 import Navbar from './components/Navbar.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
-
+import Reports from './pages/Reports.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Signup from './pages/Signup.jsx'
@@ -26,7 +26,14 @@ function App() {
             </ProtectedRoute>
           }
         />
-
+        <Route
+          path="/reports"
+          element={
+            <ProtectedRoute>
+              <Reports />
+            </ProtectedRoute>
+          }
+        />
         <Route path="*" element={<h1>404 - Page Not Found</h1>} />
       </Routes>
     </>

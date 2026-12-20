@@ -61,7 +61,12 @@ function Navbar() {
                                     >
                                         Dashboard
                                     </NavLink>
-
+                                    <NavLink
+                                        to="/reports"
+                                        className={navStyle}
+                                    >
+                                        Reports
+                                    </NavLink>
                                     <button
                                         onClick={handleLogout}
                                         className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer"

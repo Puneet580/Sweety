@@ -1,15 +1,21 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Sweety - Blood Glucose Tracker REST API",
+  "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "node --env-file=.env --watch src/server.js",
-    "start": "node --env-file=.env src/server.js"
+    "start": "node --env-file=.env src/server.js",
+    "test": "node --test tests/readings.validator.test.js",
+    "test:integration": "node --test tests/api.integration.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "blood-glucose",
+    "express",
+    "postgresql",
+    "rest-api"
+  ],
+  "author": "Puneet Gupta",
   "license": "ISC",
   "type": "module",
   "dependencies": {
