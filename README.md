@@ -6,6 +6,18 @@ record, manage, and analyse their daily blood glucose readings.
 Users can record up to four readings per day, manage their reading
 history, and generate daily, month-to-date, and monthly reports.
 
+[Setup](#installation-and-setup) · [Demo account](#demo-account) · [Screenshots](#screenshots) · [Testing](#testing) · [Notes](#notes)
+
+## Screenshots
+
+These screenshots use synthetic data from the local demo account.
+
+| Dashboard | Daily report |
+| --- | --- |
+| ![Reading form and history](docs/screenshots/dashboard.jpg) | ![Daily statistics and individual readings](docs/screenshots/daily.jpg) |
+
+[Sign up](docs/screenshots/signup.jpg) · [Log in](docs/screenshots/login.jpg) · [Validation](docs/screenshots/validation.jpg) · [Month-to-date](docs/screenshots/mtd.jpg) · [Previous month](docs/screenshots/monthly.jpg)
+
 ## Features
 
 ### Authentication
@@ -157,6 +169,7 @@ Install frontend dependencies:
 ```bash
 cd ../frontend
 npm ci
+cd ..
 ```
 
 ### 3. Configure PostgreSQL
@@ -240,6 +253,20 @@ Set the following value in `frontend/.env`:
 VITE_API_URL=http://localhost:8000/api
 ```
 
+### Demo account
+
+After running both migrations and configuring the environment files, run this from the repository root on a local development database.
+
+```bash
+npm run seed --prefix backend
+```
+
+| Email | Password |
+| --- | --- |
+| `demo@sweety.example` | `SweetyDemo2026!` |
+
+The script creates 139 synthetic readings across the last 35 days on a fresh database. It leaves today's **After dinner** slot open. Running it again fills missing slots without overwriting existing readings. The demo credentials are public. Use a separate account for personal data.
+
 ### 6. Start the Backend
 
 Open a terminal:
@@ -280,7 +307,7 @@ Frontend URL:
 
 http://localhost:5173
 
-Register a new account to start using the application.
+Log in with the [demo account](#demo-account) or register a new account. Try adding an **After dinner** reading for today. Edit it, compare the three reports and delete it. Select a date before the sample period to see the empty state.
 
 ## Database Design
 
@@ -621,28 +648,19 @@ npm run lint
 These controls are intended for this assessment application
 and do not constitute a production security certification.
 
-## Assumptions and Limitations
+## Notes
 
-- The application is designed for individual users.
-- Glucose values are stored in mg/dL.
-- Each reading belongs to one of four daily time slots.
-- Backend reading-date validation uses the Asia/Kolkata timezone.
-- JWT tokens are stored in sessionStorage.
-- Reports are generated dynamically from PostgreSQL.
-- The application is intended for local development and assessment.
-- It records and reports readings but does not provide medical advice.
-- Advanced production security and deployment hardening are
-  outside the current assessment scope.
+**Assumptions**
 
-## Future Enhancements
+- Each user has one reading per slot per calendar day. The API uses Asia/Kolkata to reject future dates. The date picker defaults to the browser’s local date.
+- Monthly means the full calendar month before the selected date. Averages include recorded values only. Missing slots do not count as zero.
+- The app is for local assessment. It records glucose values in mg/dL and provides no medical advice.
 
-- Monthly line charts using Recharts
-- Reading history pagination
-- Docker Compose configuration
-- Frontend component testing
-- Redis report caching
-- Background reminders using BullMQ
-- Doctor and patient role management
+**What I would improve with more time**
+
+- Paginate reading history so long records load faster.
+- Add automated browser tests for editing, validation messages and empty reports.
+- Add a trend chart and let users choose their time zone.
 
 ## Author
 

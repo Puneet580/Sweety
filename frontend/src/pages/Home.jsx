@@ -53,6 +53,8 @@ const sampleReadings = [
     { slot: 'After dinner', value: 132 },
 ]
 
+const copyrightYear = new Date().getFullYear()
+
 function Home() {
     return (
         <main className="bg-white text-slate-900">
@@ -357,7 +359,7 @@ function Home() {
                 </p>
 
                 <p className="text-xs mt-5">
-                    © {new Date().getFullYear()} Sweety.
+                    © {copyrightYear} Sweety.
                     All rights reserved.
                 </p>
 

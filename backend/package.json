@@ -4,6 +4,7 @@
   "description": "Sweety - Blood Glucose Tracker REST API",
   "main": "src/server.js",
   "scripts": {
+    "seed": "node --env-file=.env src/seed.js",
     "dev": "node --env-file=.env --watch src/server.js",
     "start": "node --env-file=.env src/server.js",
     "test": "node --test tests/readings.validator.test.js",
