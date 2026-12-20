@@ -6,7 +6,13 @@ record, manage, and analyse their daily blood glucose readings.
 Users can record up to four readings per day, manage their reading
 history, and generate daily, month-to-date, and monthly reports.
 
-[Setup](#installation-and-setup) · [Demo account](#demo-account) · [Screenshots](#screenshots) · [Testing](#testing) · [Notes](#notes)
+[Video](#video-walkthrough) · [Setup](#installation-and-setup) · [Demo account](#demo-account) · [Screenshots](#screenshots) · [Testing](#testing) · [Notes](#notes)
+
+## Video walkthrough
+
+[Download the Sweety demo (MP4, 2 min 10 sec, 2.5 MB)](https://github.com/Puneet580/Sweety/raw/refs/heads/main/docs/Sweety-demo.mp4)
+
+This silent, captioned walkthrough uses screen captures from a running local build with synthetic data. It covers sign-in, validation, adding and editing a reading, all three reports, an empty report, deletion and logout.
 
 ## Screenshots
 
